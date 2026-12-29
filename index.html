@@ -224,6 +224,10 @@ img{user-select:none;-webkit-user-drag:none}
 .counters{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
 .counter{background:rgba(10,47,30,.9);border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:800;font-size:13px;color:var(--mut)}
 .counter b{color:var(--lime);font-size:16px}
+#keno-all-count{display:inline-block}
+#keno-all-count.tick{animation:allTick .35s ease}
+@keyframes allTick{0%{transform:scale(1.18);color:#fff}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#keno-all-count.tick{animation:none}}
 .feed-note{color:var(--mut);font-size:12px;font-weight:700;margin:4px 0 10px}
 .ticket{background:rgba(10,47,30,.9);border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px}
 .ticket.mine{border-color:var(--gold)}
@@ -534,7 +538,7 @@ button{transition:transform .12s ease,filter .15s ease}
     </div>
     <div class="intro-jack">Win up to <b>100,000x</b> your bet!</div>
     <button class="playbtn" id="intro-play">PLAY</button>
-    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v1.6</span></p>
+    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v1.7</span></p>
   </div>
 </section>
 
@@ -551,7 +555,7 @@ button{transition:transform .12s ease,filter .15s ease}
     <div class="gamecards" id="hub-cards"></div>
     <div class="hub-foot">
       <button class="soundbtn" id="sound-toggle">Sound: ON</button>
-      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v1.6</span><br>Virtual coins only — no real money, ever.</div>
+      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v1.7</span><br>Virtual coins only — no real money, ever.</div>
     </div>
   </div>
 </section>
@@ -1279,7 +1283,8 @@ var KENO_PAY={
 };
 /* Simulated feed players show masked names like u***0, as in the reference. */
 var keno={phase:"betting",endsAt:0,drawAt:0,selected:[],myTickets:[],feed:[],
-  drawn:[],drawQueue:[],round:1,tab:"game",ticketSeq:1,feedTimer:0,settledMsg:""};
+  drawn:[],drawQueue:[],round:1,tab:"game",ticketSeq:1,feedTimer:0,settledMsg:"",
+  allCount:1200,allTarget:1900,allTimer:0};
 function kenoFreq(){var f={};for(var n=1;n<=80;n++)f[n]=0;
   S.keno.results.forEach(function(r){r.balls.forEach(function(b){f[b]++})});return f}
 function kenoDots(){
@@ -1353,6 +1358,7 @@ $("keno-bet").onclick=function(){
     toast("Not enough coins for that bet.");return}
   S.keno.bal-=bet;S.keno.myTickets++;
   keno.myTickets.push({id:keno.ticketSeq++,nums:keno.selected.slice(),bet:bet,mine:true});
+  keno.allCount=Math.min(2000,keno.allCount+1);
   keno.selected=[];save();renderBalances();kenoRenderGrid();kenoRenderTab();
   sndClick();toast("Ticket placed: "+fmt(bet)+" coins. Good luck!");
 };
@@ -1370,6 +1376,11 @@ function kenoStartRound(){
   keno.phase="betting";keno.drawn=[];keno.drawQueue=[];
   keno.myTickets=[];keno.feed=[];keno.settledMsg="";
   for(var i=0;i<6;i++)keno.feed.push(kenoFeedTicket());
+  /* v1.7 — All tickets counter looks like a busy real round: starts
+     ~1,000-1,400 and climbs naturally toward ~2,000 while betting. */
+  keno.allCount=randInt(1040,1380);
+  keno.allTarget=randInt(1750,1995);
+  keno.allTimer=Date.now()+randInt(700,1500);
   keno.endsAt=Date.now()+60000;keno.feedTimer=Date.now()+6000;
   $("keno-betting").style.display="";$("keno-draw").classList.remove("show");
   kenoRenderGrid();kenoRenderTab();
@@ -1435,6 +1446,19 @@ setInterval(function(){
       $("keno-timer").textContent=Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);
       $("keno-timer-fill").style.width=(left/60000*100)+"%";
     }
+    if(now>=keno.allTimer){
+      /* climb in natural bursts, never below 1,000, never past ~2,000;
+         update only the number, the visible cards stay a light list */
+      var add=randInt(4,22);
+      if(Math.random()<0.15)add+=randInt(18,42);
+      keno.allCount=Math.min(keno.allTarget,Math.max(1000,keno.allCount+add));
+      keno.allTimer=now+randInt(800,1700);
+      if(current==="keno"&&keno.tab==="game"){
+        var ac=$("keno-all-count");
+        if(ac){ac.textContent=fmt(keno.allCount);
+          ac.classList.remove("tick");void ac.offsetWidth;ac.classList.add("tick")}
+      }
+    }
     if(now>=keno.feedTimer&&keno.feed.length<14){
       keno.feed.unshift(kenoFeedTicket());keno.feedTimer=now+randInt(5000,9000);
       if(current==="keno"&&keno.tab==="game")kenoRenderTab();
@@ -1483,7 +1507,7 @@ function kenoRenderTab(){
   if(tab==="game"){
     var myBets=keno.myTickets.reduce(function(a,t){return a+t.bet},0);
     var html='<div class="counters">'+
-      '<span class="counter">All <b>'+(keno.feed.length+keno.myTickets.length)+'</b></span>'+
+      '<span class="counter">All <b id="keno-all-count">'+fmt(keno.allCount)+'</b></span>'+
       '<span class="counter">My Tickets <b>'+keno.myTickets.length+'</b></span>'+
       '<span class="counter">My Bets <b>'+fmt(myBets)+'</b></span></div>';
     html+='<div class="feed-note">Live ticket feed — simulated players, virtual coins only.</div>';
@@ -1497,7 +1521,9 @@ function kenoRenderTab(){
         if(i<0||keno.phase!=="betting")return;
         S.keno.bal+=keno.myTickets[i].bet;
         toast("Ticket cancelled — "+fmt(keno.myTickets[i].bet)+" coins refunded.");
-        keno.myTickets.splice(i,1);save();renderBalances();kenoRenderTab();sndClick();
+        keno.myTickets.splice(i,1);
+        keno.allCount=Math.max(1000,keno.allCount-1);
+        save();renderBalances();kenoRenderTab();sndClick();
       }});
   }else if(tab==="history"){
     if(!S.keno.history.length){body.innerHTML='<div class="empty">No tickets yet. Place a bet to start your history.</div>';return}
