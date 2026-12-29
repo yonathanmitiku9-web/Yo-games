@@ -187,7 +187,7 @@ img{user-select:none;-webkit-user-drag:none}
 @keyframes ffpop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 .ff-cell.blank{visibility:hidden}
 .ff-cell.rolling{overflow:hidden;padding:0}
-.ff-roll{width:100%;height:600%;will-change:transform;animation:ffroll .42s linear infinite}
+.ff-roll{width:100%;height:600%;will-change:transform;animation:ffroll .34s linear infinite}
 .ff-roll img{width:100%;height:16.6667%;object-fit:contain;display:block;opacity:.55;filter:blur(1px)}
 @keyframes ffroll{from{transform:translateY(-83.3333%)}to{transform:translateY(0)}}
 
@@ -534,7 +534,7 @@ button{transition:transform .12s ease,filter .15s ease}
     </div>
     <div class="intro-jack">Win up to <b>100,000x</b> your bet!</div>
     <button class="playbtn" id="intro-play">PLAY</button>
-    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v1.5</span></p>
+    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v1.6</span></p>
   </div>
 </section>
 
@@ -551,7 +551,7 @@ button{transition:transform .12s ease,filter .15s ease}
     <div class="gamecards" id="hub-cards"></div>
     <div class="hub-foot">
       <button class="soundbtn" id="sound-toggle">Sound: ON</button>
-      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v1.5</span><br>Virtual coins only — no real money, ever.</div>
+      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v1.6</span><br>Virtual coins only — no real money, ever.</div>
     </div>
   </div>
 </section>
@@ -847,7 +847,8 @@ function casRenderStats(){
    so symbols visibly roll downward through the window and the final
    symbol lands perfectly centered at translateY(0). Cell height is
    measured in px at spin start and frozen for the whole spin. */
-function casProfile(cells,cellH,durationMs,nearMiss){
+function casProfile(cells,cellH,durationMs,nearMiss,endY){
+  endY=endY||0; /* Carnival's 4-row reels settle half a cell down */
   var DIP=10,BOUNCE=200,distance=(cells-1)*cellH,travel=distance+DIP;
   var stopMs=durationMs-BOUNCE,ts=stopMs/1000,ta=0.09;
   var tc=nearMiss?0.95:ts*0.54,p=nearMiss?1.9:1.35;
@@ -861,14 +862,14 @@ function casProfile(cells,cellH,durationMs,nearMiss){
   var keyframes=[],SAMPLES=72;
   for(var k=0;k<=SAMPLES;k++){
     var tMs=stopMs*k/SAMPLES;
-    keyframes.push({transform:"translate3d(0,"+(-distance-DIP+distAt(tMs))+"px,0)",
+    keyframes.push({transform:"translate3d(0,"+(endY-distance-DIP+distAt(tMs))+"px,0)",
       offset:tMs/durationMs,easing:k===SAMPLES?"cubic-bezier(0.3,0.9,0.4,1)":"linear"});
   }
   keyframes.push(
-    {transform:"translate3d(0,7px,0)",offset:(stopMs+90)/durationMs,easing:"ease-in-out"},
-    {transform:"translate3d(0,-3px,0)",offset:(stopMs+195)/durationMs,easing:"ease-out"},
-    {transform:"translate3d(0,0px,0)",offset:1});
-  return{keyframes:keyframes,stopMs:stopMs,startY:-distance-DIP};
+    {transform:"translate3d(0,"+(endY+7)+"px,0)",offset:(stopMs+90)/durationMs,easing:"ease-in-out"},
+    {transform:"translate3d(0,"+(endY-3)+"px,0)",offset:(stopMs+195)/durationMs,easing:"ease-out"},
+    {transform:"translate3d(0,"+endY+"px,0)",offset:1});
+  return{keyframes:keyframes,stopMs:stopMs,startY:endY-distance-DIP};
 }
 function casStrip(final,current,cells,tease){
   var strip=new Array(cells);strip[0]=final;strip[cells-1]=current;
@@ -1097,48 +1098,53 @@ $("car-rules-btn").onclick=function(){sndClick();
     '4. Land 3+ Bonus Tickets for Free Spins, or 6+ Gold Coins for the Fortune Frenzy bonus.<br>'+
     '5. Claim your free Daily +1,000 coins every day. Virtual coins only.</p>')};
 
-/* Downward rolling strips, same as the original Yo Carnival: strip layout
-   [final symbols, filler, current symbols], starting shifted up and
-   travelling DOWN into place (translate3d Y increases), decelerating and
-   stopping one reel at a time, final symbols exactly centered. Cell height
-   is measured in px at spin start and frozen for the whole spin — no
-   container-query units, so Android WebView rolls instead of swapping. */
+/* v1.6 — Carnival rolls DOWNWARD fast, exactly like Yo Casino.
+   Measured Casino spin: 3 reels stop at 650/900/1150ms travelling
+   9/13/17 cells (~14.5 cells/sec) on casProfile — 90ms accelerate,
+   cruise, long decelerate, 200ms bounce settle, blur off at 62%.
+   Carnival now uses that same profile: its 5 reels stop one at a
+   time left to right at 600/740/875/1010/1150ms travelling
+   8/10/12/14/17 cells, so the total spin and the symbol speed match
+   Casino's. Strip layout [final symbols, filler, current symbols],
+   starting shifted up and travelling DOWN into place (translate3d Y
+   increases), final symbols exactly centered (4-row reels settle
+   half a cell down via endY). Cell height is measured in px at spin
+   start and frozen for the whole spin — no container-query units,
+   so Android WebView rolls instead of swapping. Free Spins run
+   through this same path, so they roll the same way. */
 function carAnimate(grid){
   return new Promise(function(resolve){
-    var cols=document.querySelectorAll("#car-reels .car-col"),done=0,finished=false;
+    var cols=document.querySelectorAll("#car-reels .car-col"),finished=false;
     var cellH=carCellH(); /* frozen px height for this spin */
-    var durations=[800,1000,1200,1400,1600];
+    var durations=[600,740,875,1010,1150];
+    var travels=[8,10,12,14,17]; /* cells travelled, Casino rate */
     function finish(){if(finished)return;finished=true;resolve()}
     cols.forEach(function(colEl,reel){
       var strip=colEl.querySelector(".strip");
-      var rows=CAR_ROWS[reel],filler=12+reel*3,syms=grid[reel].slice();
+      var rows=CAR_ROWS[reel],filler=travels[reel]-rows,syms=grid[reel].slice();
       for(var k=0;k<filler;k++)syms.push(carRandom());
       if(carCurrentGrid)syms=syms.concat(carCurrentGrid[reel]);
+      else for(var j=0;j<rows;j++)syms.push(carRandom());
       var endY=((5-rows)/2)*cellH;
-      var startY=endY-(rows+filler)*cellH;
       var dur=durations[reel];
+      var prof=casProfile(travels[reel]+1,cellH,dur,false,endY);
       strip.style.transition="none";
       strip.innerHTML=syms.map(function(sym){return carCellHTML(sym,null,cellH)}).join("");
-      strip.style.transform="translate3d(0,"+startY+"px,0)";
+      strip.style.transform="translate3d(0,"+prof.startY+"px,0)";
       strip.classList.add("blur");
       void strip.offsetHeight; /* paint start position before animating */
       if(typeof strip.animate==="function"){
-        strip.animate([
-          {transform:"translate3d(0,"+startY+"px,0)",offset:0,
-            easing:"cubic-bezier(0.12,0.72,0.24,1)"},
-          {transform:"translate3d(0,"+(endY+5)+"px,0)",offset:0.93,easing:"ease-in-out"},
-          {transform:"translate3d(0,"+(endY-2)+"px,0)",offset:0.975,easing:"ease-out"},
-          {transform:"translate3d(0,"+endY+"px,0)",offset:1}
-        ],{duration:dur,fill:"forwards"});
+        strip.animate(prof.keyframes,{duration:dur,fill:"forwards"});
       }else{ /* very old WebView fallback: plain transition, still downward */
-        strip.style.transition="transform "+dur+"ms cubic-bezier(.12,.72,.24,1)";
+        strip.style.transition="transform "+dur+"ms cubic-bezier(.35,0,.12,1)";
         requestAnimationFrame(function(){
           strip.style.transform="translate3d(0,"+endY+"px,0)"});
       }
-      setTimeout(function(){strip.classList.remove("blur")},dur*0.65);
-      setTimeout(function(){sndStop();done++;if(done===5)setTimeout(finish,60)},dur);
+      setTimeout(function(){strip.classList.remove("blur")},dur*0.62);
+      setTimeout(sndStop,prof.stopMs);
     });
-    setTimeout(finish,2400); /* watchdog: reels can never stick */
+    setTimeout(finish,1150); /* last reel settled, same as Casino */
+    setTimeout(finish,1150+900); /* watchdog: reels can never stick */
   });
 }
 function carMsg(t,win){var m=$("car-msg");m.textContent=t;m.className="msg"+(win?" win":"")}
@@ -1220,12 +1226,17 @@ function fortuneFrenzy(grid,bet){
         if(p.coin)html+='<div class="ff-cell filled"><img src="'+p.coin.img+'" alt="">'+
           (p.coin.kind!=="coin"?p.coin.kind.toUpperCase()+" ":"")+fmt(p.coin.mult*bet)+'</div>';
         else if(rolling){
-          /* empty cells keep rolling downward while respins run */
-          var seq="";
+          /* Empty cells keep rolling fast DOWNWARD while respins run:
+             5 cells per 0.34s ≈ 14.7 cells/sec, the Casino/Carnival
+             rate. The last symbol repeats the first so the loop is
+             seamless, and the delay is phase-locked to the clock so
+             re-renders never jump or swap symbols in place. */
+          var base=(reel*3+row*5)%FF_CYCLE.length,seq="",order=[0,2,4,1,3,0];
           for(var k=0;k<6;k++)seq+='<img src="'+
-            CAR_BY[FF_CYCLE[(reel*3+row*5+k*2)%FF_CYCLE.length]].img+'" alt="">';
+            CAR_BY[FF_CYCLE[(base+order[k])%FF_CYCLE.length]].img+'" alt="">';
+          var phase=((Date.now()/1000)+((reel*7+row*3)%10)*0.034)%0.34;
           html+='<div class="ff-cell rolling"><div class="ff-roll" style="animation-delay:-'+
-            (((reel*7+row*3)%10)*0.045)+'s">'+seq+'</div></div>';
+            phase.toFixed(3)+'s">'+seq+'</div></div>';
         }
         else html+='<div class="ff-cell"></div>';
         idx++;
