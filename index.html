@@ -236,6 +236,24 @@ img{user-select:none;-webkit-user-drag:none}
 .ticket .tfoot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:13px;font-weight:800;color:var(--mut);flex-wrap:wrap;gap:6px}
 .ticket .won{color:var(--lime);font-weight:900}
 .cancelbtn{background:#3a1414;border:1.5px solid var(--red);color:#ffb3b3;font-weight:900;border-radius:99px;padding:7px 15px;font-size:12.5px}
+
+/* v1.3 — Keno ticket feed cards, like Yonatan's screenshot:
+   dark slate card, green masked name, one row of 10 slots,
+   Bet pill left / yellow Waiting pill right. */
+.fticket{background:#1c2a33;border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:10px 10px 9px;margin-bottom:8px}
+.fticket.mine{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.fticket .fname{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#2fd35f;font-weight:800;font-size:19px;line-height:1.15;letter-spacing:.2px}
+.fticket .fslots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:7px 0 8px}
+.fslot{aspect-ratio:.92;border-radius:6px;background:#334654;color:#eef4f7;font-weight:800;font-size:clamp(14px,4.6vw,24px);display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;min-width:0}
+.fslot.empty{background:#15222b}
+.fslot.hit{background:#35c759;color:#fff;animation:fhit .35s ease}
+@keyframes fhit{0%{transform:scale(.72)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+.fticket .fbot{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fticket .fpill{background:#101d25;border-radius:6px;padding:7px 10px;font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+.fticket .fpill.status{text-align:right;color:#ffd60a}
+.fticket .fpill.status.won{color:#2fd35f}
+.fticket .fpill.status.lost{color:#ff7b72}
+.fticket .cancelbtn{padding:5px 12px;font-size:12px;min-height:28px}
 .empty{color:var(--mut);font-weight:700;text-align:center;padding:22px 10px}
 .drawview{display:none;text-align:center}
 .drawview.show{display:block}
@@ -476,7 +494,7 @@ button{transition:transform .12s ease,filter .15s ease}
     </div>
     <div class="intro-jack">Win up to <b>100,000x</b> your bet!</div>
     <button class="playbtn" id="intro-play">PLAY</button>
-    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v1.2</span></p>
+    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v1.3</span></p>
   </div>
 </section>
 
@@ -493,7 +511,7 @@ button{transition:transform .12s ease,filter .15s ease}
     <div class="gamecards" id="hub-cards"></div>
     <div class="hub-foot">
       <button class="soundbtn" id="sound-toggle">Sound: ON</button>
-      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v1.2</span><br>Virtual coins only — no real money, ever.</div>
+      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v1.3</span><br>Virtual coins only — no real money, ever.</div>
     </div>
   </div>
 </section>
@@ -1208,7 +1226,7 @@ var KENO_PAY={
  8:[0,0,0,2,15,100,1000,15000],9:[0,0,0,1,6,40,400,4000,50000],
  10:[0,0,0,1,5,25,100,500,5000,100000]
 };
-var KENO_NAMES=["Abebe","Sara","Dawit","Meron","Yonas","Hanna","Samuel","Tigist","Bereket","Lidya","Nahom","Rahel","Fikir","Daniel","Selam","Kebede"];
+/* Simulated feed players show masked names like u***0, as in the reference. */
 var keno={phase:"betting",endsAt:0,drawAt:0,selected:[],myTickets:[],feed:[],
   drawn:[],drawQueue:[],round:1,tab:"game",ticketSeq:1,feedTimer:0,settledMsg:""};
 function kenoFreq(){var f={};for(var n=1;n<=80;n++)f[n]=0;
@@ -1289,11 +1307,13 @@ $("keno-bet").onclick=function(){
 };
 function kenoFeedTicket(){
   var pool=[];for(var n=1;n<=80;n++)pool.push(n);
-  var k=randInt(1,10);
+  var picks=[1,4,5,6,6,7,8,9,9,10];
+  var k=picks[randInt(0,picks.length-1)];
+  var bets=[50,100,100,150,200,250,300,400,500,800,1000];
   return{id:keno.ticketSeq++,mine:false,
-    who:KENO_NAMES[randInt(0,KENO_NAMES.length-1)]+" · #"+randInt(1000,9999),
+    who:"u***"+randInt(0,9),
     nums:shuffle(pool).slice(0,k).sort(function(a,b){return a-b}),
-    bet:[2,2,5,5,10,10,20,50,100][randInt(0,8)]};
+    bet:bets[randInt(0,bets.length-1)]};
 }
 function kenoStartRound(){
   keno.phase="betting";keno.drawn=[];keno.drawQueue=[];
@@ -1335,6 +1355,10 @@ function kenoSettle(){
     if(payout>0){S.keno.myWins++;if(payout>S.keno.biggestWin)S.keno.biggestWin=payout}
     lines.push(t.nums.length+" picks · "+hits+" hits · "+
       (payout>0?"won "+fmt(payout):"no win"));
+  });
+  keno.feed.forEach(function(t){
+    t.hits=t.nums.filter(function(n){return keno.drawn.indexOf(n)>=0}).length;
+    t.payout=Math.floor(t.bet*(KENO_PAY[t.nums.length][t.hits-1]||0));
   });
   S.keno.history=S.keno.history.slice(0,40);
   S.keno.results.unshift({round:keno.round,balls:keno.drawn.slice(),
@@ -1379,21 +1403,27 @@ setInterval(function(){
     }else kenoSettle();
   }
 },200);
+function fmtSpace(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
 function ticketHTML(t,showCancel){
-  var hits=t.nums.filter(function(n){return keno.drawn.indexOf(n)>=0}).length;
-  var nums=t.nums.map(function(n){
-    return '<span class="numchip'+(keno.drawn.indexOf(n)>=0?" hit":"")+'">'+n+'</span>'}).join("");
-  var foot="";
-  if(t.payout!==undefined)
-    foot='<span>'+t.hits+' hits</span>'+(t.payout>0?'<span class="won">Won '+fmt(t.payout)+'</span>':'<span>No win</span>');
-  else if(keno.phase==="drawing")foot='<span>'+hits+' hits so far</span>';
-  else foot='<span>Waiting for draw…</span>';
-  if(showCancel&&keno.phase==="betting")
-    foot+='<button class="cancelbtn" data-cancel="'+t.id+'">Cancel · refund</button>';
-  return '<div class="ticket'+(t.mine?" mine":"")+'">'+
-    '<div class="thead"><span class="who">'+(t.mine?"My ticket":t.who)+'</span>'+
-    '<span class="amt">'+t.nums.length+' numbers · '+fmt(t.bet)+' Coins</span></div>'+
-    '<div class="nums">'+nums+'</div><div class="tfoot">'+foot+'</div></div>';
+  var slots="";
+  for(var i=0;i<10;i++){
+    if(i<t.nums.length){
+      var n=t.nums[i];
+      slots+='<span class="fslot'+(keno.drawn.indexOf(n)>=0?" hit":"")+'">'+n+'</span>';
+    }else slots+='<span class="fslot empty"></span>';
+  }
+  var status,statusCls="";
+  if(t.payout!==undefined){
+    if(t.payout>0){status="Won "+fmtSpace(t.payout);statusCls=" won"}
+    else{status="Lost";statusCls=" lost"}
+  }else status="Waiting";
+  var cancel=(showCancel&&keno.phase==="betting")
+    ?'<button class="cancelbtn" data-cancel="'+t.id+'">Cancel · refund</button>':"";
+  return '<div class="fticket'+(t.mine?" mine":"")+'">'+
+    '<div class="fname"><span>'+(t.mine?"You":t.who)+'</span>'+cancel+'</div>'+
+    '<div class="fslots">'+slots+'</div>'+
+    '<div class="fbot"><span class="fpill">Bet '+fmtSpace(t.bet)+'</span>'+
+    '<span class="fpill status'+statusCls+'">'+status+'</span></div></div>';
 }
 function kenoRenderTab(){
   var body=$("keno-tabbody"),tab=keno.tab;
@@ -1405,9 +1435,9 @@ function kenoRenderTab(){
       '<span class="counter">All <b>'+(keno.feed.length+keno.myTickets.length)+'</b></span>'+
       '<span class="counter">My Tickets <b>'+keno.myTickets.length+'</b></span>'+
       '<span class="counter">My Bets <b>'+fmt(myBets)+'</b></span></div>';
+    html+='<div class="feed-note">Live ticket feed — simulated players, virtual coins only.</div>';
     if(keno.myTickets.length)
       html+=keno.myTickets.map(function(t){return ticketHTML(t,true)}).join("");
-    html+='<div class="feed-note">Live ticket feed — simulated players, virtual coins only.</div>';
     html+=keno.feed.map(function(t){return ticketHTML(t,false)}).join("");
     body.innerHTML=html;
     document.querySelectorAll("[data-cancel]").forEach(function(b){
