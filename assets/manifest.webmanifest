@@ -1,0 +1,38 @@
+{
+  "background_color": "#04150d",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "description": "Yo Casino, Yo Carnival and Yo Fast Keno \u2014 three games, one link. Virtual coins only.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "../index.html",
+  "lang": "en",
+  "name": "Yo Games",
+  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "scope": "../",
+  "short_name": "Yo Games",
+  "start_url": "../index.html",
+  "theme_color": "#04150d"
+}
