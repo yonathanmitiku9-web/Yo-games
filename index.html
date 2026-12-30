@@ -617,6 +617,25 @@ button{transition:transform .12s ease,filter .15s ease}
   .intro-note{font-size:11.5px}
 }
 </style>
+<style>
+/* ================= v2.2 — no long-press Copy/Select menu =================
+   Like Yo Vibes: pressing and holding (chane) anywhere in the game
+   must never pop up the Copy / Select / Share menu, on Android or
+   iPhone. Text is unselectable, the iOS touch callout is off, tap
+   highlight is transparent, and images cannot be dragged out.
+   The one exception is a real text/number input (the Keno bet
+   amount), which stays fully editable and selectable. */
+*,*::before,*::after{
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-tap-highlight-color:transparent;
+}
+img{-webkit-user-drag:none}
+input,textarea,[contenteditable]{
+  -webkit-user-select:text;user-select:text;
+  -webkit-touch-callout:default;
+}
+</style>
 </head>
 <body data-screen="boot">
 
@@ -643,7 +662,7 @@ button{transition:transform .12s ease,filter .15s ease}
     <div class="intro-jack">Win up to <b>100,000x</b> your bet!</div>
     <button class="playbtn" id="intro-play">PLAY</button>
     <button class="installbtn" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>Install App</button>
-    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v2.1</span></p>
+    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v2.2</span></p>
   </div>
 </section>
 
@@ -660,7 +679,7 @@ button{transition:transform .12s ease,filter .15s ease}
     <div class="gamecards" id="hub-cards"></div>
     <div class="hub-foot">
       <div class="hub-actions"><button class="installbtn" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>Install App</button><button class="soundbtn" id="sound-toggle">Sound: ON</button></div>
-      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v2.1</span><br>Virtual coins only — no real money, ever.</div>
+      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v2.2</span><br>Virtual coins only — no real money, ever.</div>
     </div>
   </div>
 </section>
@@ -1771,6 +1790,46 @@ if(window.matchMedia){
   else if(ygStandaloneMQ.addListener)ygStandaloneMQ.addListener(ygRefreshInstall);
 }
 ygRefreshInstall();
+
+/* ================= v2.2 — no long-press Copy/Select menu =================
+   Belt and braces with the v2.2 CSS: swallow contextmenu (the
+   Android long-press / right-click menu), selectstart (text
+   selection handles) and dragstart (dragging images/text out)
+   everywhere — except inside a real text/number input, so the
+   Keno bet amount can still be typed, selected and edited.
+   Images also get draggable=false, including ones added later
+   (reel symbols, coin bursts). */
+function ygIsEditable(t){
+  if(!t||!t.closest)return false;
+  var el=t.closest("input,textarea,[contenteditable]");
+  if(!el)return false;
+  if(el.tagName==="INPUT"){
+    var type=(el.getAttribute("type")||"text").toLowerCase();
+    var textLike=["text","number","search","email","tel","url","password",""];
+    return textLike.indexOf(type)>=0&&!el.disabled&&!el.readOnly;
+  }
+  return true;
+}
+["contextmenu","selectstart","dragstart"].forEach(function(type){
+  document.addEventListener(type,function(e){
+    if(ygIsEditable(e.target))return;
+    e.preventDefault();
+  },true);
+});
+function ygNoDragImages(root){
+  if(!root||root.nodeType!==1)return;
+  if(root.tagName==="IMG")root.draggable=false;
+  if(root.querySelectorAll)
+    root.querySelectorAll("img").forEach(function(im){im.draggable=false});
+}
+ygNoDragImages(document.body);
+if(window.MutationObserver){
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      m.addedNodes.forEach(function(n){ygNoDragImages(n)});
+    });
+  }).observe(document.body,{childList:true,subtree:true});
+}
 
 /* ================= BOOT ================= */
 casInit();carInit();
