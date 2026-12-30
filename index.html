@@ -22,14 +22,14 @@
    could only show manual steps).
    A worker only controls pages at/below its own folder, so on
    GitHub Pages the root copy (sw.js beside index.html) is tried
-   first; data:application/javascript;base64,LyogWW8gR2FtZXMgc2VydmljZSB3b3JrZXIg4oCUIHYxLjkKICAgTWFrZXMgQ2hyb21lL0FuZHJvaWQgb2ZmZXIgdGhlIHJlYWwgSW5zdGFsbCBwcm9tcHQgKGxpa2UgWW8gVmliZXMpCiAgIGFuZCBrZWVwcyB0aGUgZ2FtZSBhcnQgYXZhaWxhYmxlIG9mZmxpbmUuCgogICBJTVBPUlRBTlQgKEdpdEh1YiBQYWdlcyk6IGEgc2VydmljZSB3b3JrZXIgY2FuIG9ubHkgY29udHJvbCBwYWdlcwogICBhdCBvciBiZWxvdyBpdHMgb3duIGZvbGRlciwgc28gZm9yIGluc3RhbGwgdG8gd29yayB0aGlzIGZpbGUgbXVzdAogICBBTFNPIHNpdCBhdCB0aGUgc2l0ZSByb290IGFzIC9zdy5qcywgbmV4dCB0byBpbmRleC5odG1sLiBUaGUgY29weQogICBpbiBhc3NldHMvIGlzIHRoZSBzb3VyY2UgdGhlIHBhZ2UgcmVnaXN0ZXJzIGV2ZXJ5d2hlcmUgZWxzZS4gKi8KdmFyIENBQ0hFID0gInlvLWdhbWVzLXYxLjkiOwoKLyogU2l0ZSByb290LCB3aGV0aGVyIHRoaXMgd29ya2VyIGxpdmVzIGF0IC9zdy5qcyBvciAvYXNzZXRzL3N3LmpzLiAqLwpmdW5jdGlvbiByb290VXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIHJldHVybiAvXC9hc3NldHNcLyQvLnRlc3Qoc2NvcGUpID8gc2NvcGUucmVwbGFjZSgvYXNzZXRzXC8kLywgIiIpIDogc2NvcGU7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgc2VsZi5za2lwV2FpdGluZygpOwogIHZhciByb290ID0gcm9vdFVybCgpOwogIHZhciBwcmVjYWNoZSA9IFsKICAgIHJvb3QgKyAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAgIHJvb3QgKyAiYXNzZXRzL2ljb24tMTkyLnBuZyIsCiAgICByb290ICsgImFzc2V0cy9pY29uLTUxMi5wbmciCiAgXTsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChwcmVjYWNoZS5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCAqLyB9KTsKICAgICAgfSkpOwogICAgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgLyogUGFnZSBsb2FkczogbmV0d29yay1maXJzdCwgc28gYSBuZXcgdmVyc2lvbiBpcyBuZXZlciBzdHVjawogICAgIGJlaGluZCBhIHN0YWxlIGNhY2hlZCBpbmRleC5odG1sLiBDYWNoZWQgY29weSBpcyBvbmx5IGFuCiAgICAgb2ZmbGluZSBmYWxsYmFjay4gKi8KICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgICAgIHJldHVybiBoaXQgfHwgY2FjaGVzLm1hdGNoKHJvb3RVcmwoKSArICJpbmRleC5odG1sIik7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgLyogRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luIChnYW1lIGFydCwgaWNvbnMsIG1hbmlmZXN0KToKICAgICBjYWNoZS1maXJzdCwgbmV0d29yayBmYWxsYmFjaywgYW5kIHJlbWVtYmVyIHdoYXQgd2UgZmV0Y2guICovCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICBpZiAoaGl0KSByZXR1cm4gaGl0OwogICAgICByZXR1cm4gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg== is the fallback and the copy used elsewhere. */
+   first; data:application/javascript;base64,LyogWW8gR2FtZXMgc2VydmljZSB3b3JrZXIg4oCUIHYyLjAKICAgTWFrZXMgQ2hyb21lL0FuZHJvaWQgb2ZmZXIgdGhlIHJlYWwgSW5zdGFsbCBwcm9tcHQgKGxpa2UgWW8gVmliZXMpCiAgIGFuZCBrZWVwcyB0aGUgZ2FtZSBhcnQgYXZhaWxhYmxlIG9mZmxpbmUuCgogICBJTVBPUlRBTlQgKEdpdEh1YiBQYWdlcyk6IGEgc2VydmljZSB3b3JrZXIgY2FuIG9ubHkgY29udHJvbCBwYWdlcwogICBhdCBvciBiZWxvdyBpdHMgb3duIGZvbGRlciwgc28gZm9yIGluc3RhbGwgdG8gd29yayB0aGlzIGZpbGUgbXVzdAogICBBTFNPIHNpdCBhdCB0aGUgc2l0ZSByb290IGFzIC9zdy5qcywgbmV4dCB0byBpbmRleC5odG1sLiBUaGUgY29weQogICBpbiBhc3NldHMvIGlzIHRoZSBzb3VyY2UgdGhlIHBhZ2UgcmVnaXN0ZXJzIGV2ZXJ5d2hlcmUgZWxzZS4gKi8KdmFyIENBQ0hFID0gInlvLWdhbWVzLXYyLjAiOwoKLyogU2l0ZSByb290LCB3aGV0aGVyIHRoaXMgd29ya2VyIGxpdmVzIGF0IC9zdy5qcyBvciAvYXNzZXRzL3N3LmpzLiAqLwpmdW5jdGlvbiByb290VXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIHJldHVybiAvXC9hc3NldHNcLyQvLnRlc3Qoc2NvcGUpID8gc2NvcGUucmVwbGFjZSgvYXNzZXRzXC8kLywgIiIpIDogc2NvcGU7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgc2VsZi5za2lwV2FpdGluZygpOwogIHZhciByb290ID0gcm9vdFVybCgpOwogIHZhciBwcmVjYWNoZSA9IFsKICAgIHJvb3QgKyAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAgIHJvb3QgKyAiYXNzZXRzL2ljb24tMTkyLnBuZyIsCiAgICByb290ICsgImFzc2V0cy9pY29uLTUxMi5wbmciCiAgXTsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChwcmVjYWNoZS5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCAqLyB9KTsKICAgICAgfSkpOwogICAgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgLyogUGFnZSBsb2FkczogbmV0d29yay1maXJzdCwgc28gYSBuZXcgdmVyc2lvbiBpcyBuZXZlciBzdHVjawogICAgIGJlaGluZCBhIHN0YWxlIGNhY2hlZCBpbmRleC5odG1sLiBDYWNoZWQgY29weSBpcyBvbmx5IGFuCiAgICAgb2ZmbGluZSBmYWxsYmFjay4gKi8KICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgICAgIHJldHVybiBoaXQgfHwgY2FjaGVzLm1hdGNoKHJvb3RVcmwoKSArICJpbmRleC5odG1sIik7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgLyogRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luIChnYW1lIGFydCwgaWNvbnMsIG1hbmlmZXN0KToKICAgICBjYWNoZS1maXJzdCwgbmV0d29yayBmYWxsYmFjaywgYW5kIHJlbWVtYmVyIHdoYXQgd2UgZmV0Y2guICovCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICBpZiAoaGl0KSByZXR1cm4gaGl0OwogICAgICByZXR1cm4gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg== is the fallback and the copy used elsewhere. */
 window.__ygInstallPrompt=null;window.__ygInstalled=false;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ygInstallPrompt=e});
 window.addEventListener("appinstalled",function(){window.__ygInstallPrompt=null;window.__ygInstalled=true;
   if(window.__ygOnInstalled)window.__ygOnInstalled()});
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   var ygRegisterSW=function(){
-    var assetsSW=function(){navigator.serviceWorker.register("data:application/javascript;base64,LyogWW8gR2FtZXMgc2VydmljZSB3b3JrZXIg4oCUIHYxLjkKICAgTWFrZXMgQ2hyb21lL0FuZHJvaWQgb2ZmZXIgdGhlIHJlYWwgSW5zdGFsbCBwcm9tcHQgKGxpa2UgWW8gVmliZXMpCiAgIGFuZCBrZWVwcyB0aGUgZ2FtZSBhcnQgYXZhaWxhYmxlIG9mZmxpbmUuCgogICBJTVBPUlRBTlQgKEdpdEh1YiBQYWdlcyk6IGEgc2VydmljZSB3b3JrZXIgY2FuIG9ubHkgY29udHJvbCBwYWdlcwogICBhdCBvciBiZWxvdyBpdHMgb3duIGZvbGRlciwgc28gZm9yIGluc3RhbGwgdG8gd29yayB0aGlzIGZpbGUgbXVzdAogICBBTFNPIHNpdCBhdCB0aGUgc2l0ZSByb290IGFzIC9zdy5qcywgbmV4dCB0byBpbmRleC5odG1sLiBUaGUgY29weQogICBpbiBhc3NldHMvIGlzIHRoZSBzb3VyY2UgdGhlIHBhZ2UgcmVnaXN0ZXJzIGV2ZXJ5d2hlcmUgZWxzZS4gKi8KdmFyIENBQ0hFID0gInlvLWdhbWVzLXYxLjkiOwoKLyogU2l0ZSByb290LCB3aGV0aGVyIHRoaXMgd29ya2VyIGxpdmVzIGF0IC9zdy5qcyBvciAvYXNzZXRzL3N3LmpzLiAqLwpmdW5jdGlvbiByb290VXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIHJldHVybiAvXC9hc3NldHNcLyQvLnRlc3Qoc2NvcGUpID8gc2NvcGUucmVwbGFjZSgvYXNzZXRzXC8kLywgIiIpIDogc2NvcGU7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgc2VsZi5za2lwV2FpdGluZygpOwogIHZhciByb290ID0gcm9vdFVybCgpOwogIHZhciBwcmVjYWNoZSA9IFsKICAgIHJvb3QgKyAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAgIHJvb3QgKyAiYXNzZXRzL2ljb24tMTkyLnBuZyIsCiAgICByb290ICsgImFzc2V0cy9pY29uLTUxMi5wbmciCiAgXTsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChwcmVjYWNoZS5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCAqLyB9KTsKICAgICAgfSkpOwogICAgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgLyogUGFnZSBsb2FkczogbmV0d29yay1maXJzdCwgc28gYSBuZXcgdmVyc2lvbiBpcyBuZXZlciBzdHVjawogICAgIGJlaGluZCBhIHN0YWxlIGNhY2hlZCBpbmRleC5odG1sLiBDYWNoZWQgY29weSBpcyBvbmx5IGFuCiAgICAgb2ZmbGluZSBmYWxsYmFjay4gKi8KICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgICAgIHJldHVybiBoaXQgfHwgY2FjaGVzLm1hdGNoKHJvb3RVcmwoKSArICJpbmRleC5odG1sIik7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgLyogRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luIChnYW1lIGFydCwgaWNvbnMsIG1hbmlmZXN0KToKICAgICBjYWNoZS1maXJzdCwgbmV0d29yayBmYWxsYmFjaywgYW5kIHJlbWVtYmVyIHdoYXQgd2UgZmV0Y2guICovCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICBpZiAoaGl0KSByZXR1cm4gaGl0OwogICAgICByZXR1cm4gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==").catch(function(){})};
+    var assetsSW=function(){navigator.serviceWorker.register("data:application/javascript;base64,LyogWW8gR2FtZXMgc2VydmljZSB3b3JrZXIg4oCUIHYyLjAKICAgTWFrZXMgQ2hyb21lL0FuZHJvaWQgb2ZmZXIgdGhlIHJlYWwgSW5zdGFsbCBwcm9tcHQgKGxpa2UgWW8gVmliZXMpCiAgIGFuZCBrZWVwcyB0aGUgZ2FtZSBhcnQgYXZhaWxhYmxlIG9mZmxpbmUuCgogICBJTVBPUlRBTlQgKEdpdEh1YiBQYWdlcyk6IGEgc2VydmljZSB3b3JrZXIgY2FuIG9ubHkgY29udHJvbCBwYWdlcwogICBhdCBvciBiZWxvdyBpdHMgb3duIGZvbGRlciwgc28gZm9yIGluc3RhbGwgdG8gd29yayB0aGlzIGZpbGUgbXVzdAogICBBTFNPIHNpdCBhdCB0aGUgc2l0ZSByb290IGFzIC9zdy5qcywgbmV4dCB0byBpbmRleC5odG1sLiBUaGUgY29weQogICBpbiBhc3NldHMvIGlzIHRoZSBzb3VyY2UgdGhlIHBhZ2UgcmVnaXN0ZXJzIGV2ZXJ5d2hlcmUgZWxzZS4gKi8KdmFyIENBQ0hFID0gInlvLWdhbWVzLXYyLjAiOwoKLyogU2l0ZSByb290LCB3aGV0aGVyIHRoaXMgd29ya2VyIGxpdmVzIGF0IC9zdy5qcyBvciAvYXNzZXRzL3N3LmpzLiAqLwpmdW5jdGlvbiByb290VXJsKCkgewogIHZhciBzY29wZSA9IHNlbGYucmVnaXN0cmF0aW9uLnNjb3BlOwogIHJldHVybiAvXC9hc3NldHNcLyQvLnRlc3Qoc2NvcGUpID8gc2NvcGUucmVwbGFjZSgvYXNzZXRzXC8kLywgIiIpIDogc2NvcGU7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgc2VsZi5za2lwV2FpdGluZygpOwogIHZhciByb290ID0gcm9vdFVybCgpOwogIHZhciBwcmVjYWNoZSA9IFsKICAgIHJvb3QgKyAiYXNzZXRzL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAgIHJvb3QgKyAiYXNzZXRzL2ljb24tMTkyLnBuZyIsCiAgICByb290ICsgImFzc2V0cy9pY29uLTUxMi5wbmciCiAgXTsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChwcmVjYWNoZS5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvcHRpb25hbCAqLyB9KTsKICAgICAgfSkpOwogICAgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoaykgewogICAgICAgIHJldHVybiBrID09PSBDQUNIRSA/IG51bGwgOiBjYWNoZXMuZGVsZXRlKGspOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsKCiAgLyogUGFnZSBsb2FkczogbmV0d29yay1maXJzdCwgc28gYSBuZXcgdmVyc2lvbiBpcyBuZXZlciBzdHVjawogICAgIGJlaGluZCBhIHN0YWxlIGNhY2hlZCBpbmRleC5odG1sLiBDYWNoZWQgY29weSBpcyBvbmx5IGFuCiAgICAgb2ZmbGluZSBmYWxsYmFjay4gKi8KICBpZiAocmVxLm1vZGUgPT09ICJuYXZpZ2F0ZSIpIHsKICAgIGUucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgeyBjLnB1dChyZXEsIGNvcHkpOyB9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChoaXQpIHsKICAgICAgICAgIHJldHVybiBoaXQgfHwgY2FjaGVzLm1hdGNoKHJvb3RVcmwoKSArICJpbmRleC5odG1sIik7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgLyogRXZlcnl0aGluZyBlbHNlIHNhbWUtb3JpZ2luIChnYW1lIGFydCwgaWNvbnMsIG1hbmlmZXN0KToKICAgICBjYWNoZS1maXJzdCwgbmV0d29yayBmYWxsYmFjaywgYW5kIHJlbWVtYmVyIHdoYXQgd2UgZmV0Y2guICovCiAgZS5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICBpZiAoaGl0KSByZXR1cm4gaGl0OwogICAgICByZXR1cm4gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==").catch(function(){})};
     if(/\.github\.io$/i.test(location.hostname)){
       navigator.serviceWorker.register("sw.js").catch(assetsSW);
     }else{assetsSW()}
@@ -577,6 +577,48 @@ button{transition:transform .12s ease,filter .15s ease}
 }
 @media (prefers-reduced-motion:reduce){#install-sheet .sheet{animation:none}}
 </style>
+
+<style>
+/* ================= v2.0 — Install button ALWAYS visible =================
+   v1.9 hid the Install buttons when the game was opened from the
+   home screen (standalone), so on Yonatan's iPhone the button
+   simply was not there. Now it never hides: installed/standalone
+   shows a green "Installed" state instead. Intro spacing is also
+   tightened (safe-area aware) so tibeb + logo + cards + jackpot +
+   PLAY + Install + footer all fit the first screen with no
+   scrolling at iPhone 390x844 and common Android sizes. */
+.installbtn{display:inline-flex!important;visibility:visible!important;flex:none}
+.installbtn.installed{background:linear-gradient(180deg,#c6ff6b,#57d92e 60%,#35b40f);color:#08280f;
+  border-color:#d8ff8f;box-shadow:0 5px 0 #1e6b08,0 12px 28px rgba(87,217,46,.35)}
+.installbtn.installed:active{box-shadow:0 2px 0 #1e6b08}
+#screen-intro .wrap{height:100dvh;min-height:100dvh;justify-content:space-evenly;gap:8px;
+  padding-top:max(10px,env(safe-area-inset-top,0px));
+  padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#screen-intro .tibeb{height:12px;flex:none}
+.intro-logo{width:min(400px,90vw);max-height:min(24dvh,205px)}
+.intro-cards img{max-height:min(21dvh,178px)}
+.intro-jack{line-height:1.15}
+.playbtn{padding:14px 80px}
+.intro-note{line-height:1.45}
+@media(max-height:740px){
+  #screen-intro .wrap{gap:6px}
+  #screen-intro .tibeb{height:10px}
+  .intro-logo{max-height:21dvh}
+  .intro-cards img{max-height:18.5dvh}
+  .intro-cards figcaption{margin-top:4px}
+  .intro-jack{font-size:clamp(18px,5.4vw,24px)}
+  .playbtn{font-size:24px;padding:12px 72px}
+  #screen-intro .installbtn{padding:11px 28px;font-size:15px}
+  .intro-note{font-size:12px}
+}
+@media(max-height:630px){
+  .intro-logo{max-height:18dvh}
+  .intro-cards img{max-height:16dvh}
+  .playbtn{font-size:22px;padding:10px 64px}
+  #screen-intro .installbtn{padding:10px 24px;font-size:14.5px}
+  .intro-note{font-size:11.5px}
+}
+</style>
 </head>
 <body data-screen="boot">
 
@@ -603,7 +645,7 @@ button{transition:transform .12s ease,filter .15s ease}
     <div class="intro-jack">Win up to <b>100,000x</b> your bet!</div>
     <button class="playbtn" id="intro-play">PLAY</button>
     <button class="installbtn" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>Install App</button>
-    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v1.9</span></p>
+    <p class="intro-note">10,000 free coins in every game · Daily +1,000 bonus<br>Virtual coins only · <span class="ver">v2.0</span></p>
   </div>
 </section>
 
@@ -620,7 +662,7 @@ button{transition:transform .12s ease,filter .15s ease}
     <div class="gamecards" id="hub-cards"></div>
     <div class="hub-foot">
       <div class="hub-actions"><button class="installbtn" data-install><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>Install App</button><button class="soundbtn" id="sound-toggle">Sound: ON</button></div>
-      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v1.9</span><br>Virtual coins only — no real money, ever.</div>
+      <div style="margin-top:12px">Yo Games · by Yonatan · <span class="ver">v2.0</span><br>Virtual coins only — no real money, ever.</div>
     </div>
   </div>
 </section>
@@ -1634,11 +1676,12 @@ function kenoRenderTab(){
 document.querySelectorAll("#keno-tabs button").forEach(function(b){
   b.onclick=function(){keno.tab=b.dataset.tab;sndClick();kenoRenderTab()}});
 
-/* ================= v1.9 — Install App =================
+/* ================= v2.0 — Install App, always visible =================
    Android/Chrome: the captured beforeinstallprompt fires the real
    install prompt. iPhone Safari (no prompt API) and any browser
    without a ready prompt get a simple steps sheet instead.
-   Already installed / standalone: buttons hide. */
+   Already installed / standalone: buttons stay visible in a green
+   "Installed" state (v1.9 hid them, which looked broken). */
 var SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg>';
 function ygStandalone(){
   return window.__ygInstalled ||
@@ -1650,9 +1693,17 @@ function ygIsIOS(){
   return /iPhone|iPad|iPod/i.test(ua) ||
     (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
 }
+var INSTALL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>';
+var INSTALLED_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>';
 function ygRefreshInstall(){
-  var hide=ygStandalone();
-  document.querySelectorAll("[data-install]").forEach(function(b){b.hidden=hide});
+  var installed=ygStandalone();
+  document.querySelectorAll("[data-install]").forEach(function(b){
+    b.hidden=false; /* v2.0: never hide the Install button */
+    b.classList.toggle("installed",installed);
+    b.setAttribute("aria-label",installed?"Yo Games is installed":"Install Yo Games app");
+    b.innerHTML=(installed?INSTALLED_SVG:INSTALL_SVG)+
+      "<span>"+(installed?"Installed":"Install App")+"</span>";
+  });
 }
 function ygShowInstallSheet(){
   var steps;
@@ -1691,6 +1742,7 @@ function ygFireInstallPrompt(p){
 document.querySelectorAll("[data-install]").forEach(function(b){
   b.addEventListener("click",function(){
     sndClick();
+    if(ygStandalone()){ygRefreshInstall();toast("Yo Games is already installed \u2713");return}
     if(window.__ygInstallPrompt){ygFireInstallPrompt(window.__ygInstallPrompt);return}
     if(ygIsIOS()){ygShowInstallSheet();return}
     /* Chrome may not have fired beforeinstallprompt yet (service
